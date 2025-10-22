@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Prediction Result</h1>
+
+        <div class="result-card">
+            <h2>Estimated Property Value:</h2>
+            <div class="price">${{ "{:,.2f}".format(prediction) }}</div>
+
+            <h3>Input Details:</h3>
+            <ul class="input-details">
+                {% for key, value in input_data.items() %}
+                    {% if value %}
+                    <li><strong>{{ key.replace('_', ' ').title() }}:</strong> {{ value }}</li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+
+            <a href="/" class="btn">Make Another Prediction</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Housing Price Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Housing Price Prediction</h1>
+
+        {% if error %}
+        <div class="alert error">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" action="/">
+            <!-- Numerical Features -->
+            <h2>Property Features</h2>
+            <div class="form-group">
+                <label for="sqft">Square Footage:</label>
+                <input type="number" id="sqft" name="sqft" step="any" required>
+            </div>
+
+            <div class="form-group">
+                <label for="bedrooms">Bedrooms:</label>
+                <input type="number" id="bedrooms" name="bedrooms" min="0" required>
+            </div>
+
+            <div class="form-group">
+                <label for="bathrooms">Bathrooms:</label>
+                <input type="number" id="bathrooms" name="bathrooms" min="0" step="0.5" required>
+            </div>
+
+            <!-- Categorical Features -->
+            <h2>Location & Features</h2>
+            <div class="form-group">
+                <label for="neighborhood">Neighborhood:</label>
+                <select id="neighborhood" name="neighborhood" required>
+                    <option value="">Select Neighborhood</option>
+                    <option value="Downtown">Downtown</option>
+                    <option value="Suburb">Suburb</option>
+                    <option value="Rural">Rural</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="year_built">Year Built:</label>
+                <input type="number" id="year_built" name="year_built" min="1800" max="2023">
+            </div>
+
+            <div class="form-group checkbox">
+                <input type="checkbox" id="has_garage" name="has_garage" value="yes">
+                <label for="has_garage">Has Garage</label>
+            </div>
+
+
+
+
+            <!-- MISSING Features -->
+
+            <!-- Add these right before your submit button -->
+<div class="form-group">
+    <label for="area">Area (sq.ft):</label>
+    <input type="number" id="area" name="area" required>
+</div>
+
+<div class="form-group">
+    <label for="stories">Stories:</label>
+    <input type="number" id="stories" name="stories" min="1" required>
+</div>
+
+<div class="form-group">
+    <label for="mainroad">Main Road Access:</label>
+    <select id="mainroad" name="mainroad" required>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label for="guestroom">Guest Room:</label>
+    <select id="guestroom" name="guestroom" required>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label for="basement">Basement:</label>
+    <select id="basement" name="basement" required>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label for="hotwaterheating">Hot Water Heating:</label>
+    <select id="hotwaterheating" name="hotwaterheating" required>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label for="airconditioning">Air Conditioning:</label>
+    <select id="airconditioning" name="airconditioning" required>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label for="parking">Parking Spaces:</label>
+    <input type="number" id="parking" name="parking" min="0" required>
+</div>
+
+<div class="form-group">
+    <label for="prefarea">Preferred Area:</label>
+    <select id="prefarea" name="prefarea" required>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label for="furnishingstatus">Furnishing Status:</label>
+    <select id="furnishingstatus" name="furnishingstatus" required>
+        <option value="furnished">Furnished</option>
+        <option value="semi-furnished">Semi-Furnished</option>
+        <option value="unfurnished">Unfurnished</option>
+    </select>
+</div>
+
+            <!-- MISSING Features -->
+
+
+
+
+
+
+            <button type="submit">Predict Price</button>
+        </form>
+    </div>
+</body>
+</html>
